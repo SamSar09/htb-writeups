@@ -1,33 +1,33 @@
 # Hack The Box — Writeups
 
-Writeups personales de máquinas de [Hack The Box](https://www.hackthebox.com), escritos como reportes de pentesting: reconocimiento, explotación, escalada de privilegios y remediación.
+Personal writeups of [Hack The Box](https://www.hackthebox.com) machines, written as pentest reports: reconnaissance, exploitation, privilege escalation and remediation.
 
-> **Aviso:** solo se publican máquinas **retiradas** o de **Starting Point**, según las reglas de publicación de HTB. Las flags y contraseñas reales están censuradas. Contenido con fines educativos.
+> **Disclaimer:** only **retired** or **Starting Point** machines are published, per HTB's content rules. Real flags and passwords are redacted. For educational purposes only.
 
-**Perfil HTB:** [tu-usuario](https://app.hackthebox.com/profile/XXXXXX)
+**HTB profile:** [your-user](https://app.hackthebox.com/profile/XXXXXX)
 
-## Máquinas
+## Machines
 
-| # | Máquina | SO | Dificultad | Técnicas clave | Writeup |
+| # | Machine | OS | Difficulty | Key techniques | Writeup |
 |---|---------|----|------------|----------------|---------|
-| 1 | Oopsie | Linux | Very Easy (Starting Point) | IDOR, manipulación de cookies, file upload → RCE, PATH hijacking en binario SUID | [Ver](Starting-Point/Oopsie/README.md) |
+| 1 | Oopsie | Linux | Very Easy (Starting Point) | IDOR, cookie tampering, file upload → RCE, PATH hijacking on SUID binary | [View](Starting-Point/Oopsie/README.md) |
 
-## Estructura
+## Structure
 
 ```
 htb-writeups/
-├── README.md               ← este índice
-├── _plantilla/             ← copiar para cada máquina nueva
+├── README.md               ← this index
+├── _template/              ← copy for each new machine
 │   ├── README.md
 │   └── img/
 ├── Starting-Point/
 │   └── Oopsie/
-│       ├── README.md       ← el writeup
-│       └── img/            ← capturas
+│       ├── README.md       ← the writeup
+│       └── img/            ← screenshots
 └── Machines/
-    └── <Nombre>/
+    └── <Name>/
 ```
 
-## Herramientas habituales
+## Common tools
 
 Nmap · Burp Suite · FoxyProxy · Gobuster/ffuf · Netcat · LinPEAS · GTFOBins

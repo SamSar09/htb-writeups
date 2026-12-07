@@ -1,7 +1,7 @@
-# Nunca subir la VPN de HTB (contiene tus credenciales personales)
+# Never commit the HTB VPN (contains your personal credentials)
 *.ovpn
 
-# Salidas y archivos de trabajo
+# Work files and output
 *.log
 nmap/
 scans/
@@ -9,12 +9,12 @@ loot/
 *.zip
 *.kdbx
 
-# Sistema / editores
+# System / editors
 .DS_Store
 Thumbs.db
 .vscode/
 *.swp
 ~$*.docx
 
-# Reporte original con datos sin censurar (no subir)
+# Original report with uncensored data (do not commit)
 Reporte_Maquina_Oopsie.pdf
