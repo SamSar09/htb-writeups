@@ -1,0 +1,73 @@
+name: Generate writeup PDFs
+
+# Runs when a machine writeup README changes (not when PDFs are committed back,
+# so it won't loop). Also runnable by hand from the Actions tab.
+on:
+  push:
+    paths:
+      - 'Starting-Point/**/README.md'
+      - 'Machines/**/README.md'
+      - '.github/workflows/pdf.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-pdfs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Safety check - no unredacted flags
+        run: |
+          echo "Scanning writeups for unredacted HTB flags..."
+          # Looks inside machine writeups for HTB{...} or a bare 32-char hex
+          # (the raw HTB flag format). Fails the build if any is found.
+          if grep -rEniI --include=README.md \
+              -e 'HTB\{[^}]+\}' \
+              -e '\b[0-9a-f]{32}\b' \
+              Starting-Point Machines 2>/dev/null; then
+            echo "::error::Possible unredacted flag found above. Redact it (***redacted***) before publishing."
+            exit 1
+          fi
+          echo "OK: no unredacted flags detected."
+
+      - name: Install Pandoc and LaTeX
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            pandoc \
+            texlive-xetex texlive-fonts-recommended texlive-latex-recommended \
+            fonts-dejavu-core
+
+      - name: Convert each writeup to PDF
+        run: |
+          set -e
+          shopt -s nullglob
+          for md in Starting-Point/*/README.md Machines/*/README.md; do
+            dir="$(dirname "$md")"
+            name="$(basename "$dir")"
+            echo "Building $dir/$name.pdf"
+            # Run from the machine dir so img/ relative paths resolve.
+            ( cd "$dir" && pandoc README.md -o "$name.pdf" \
+                --pdf-engine=xelatex \
+                -V geometry:margin=2cm \
+                -V mainfont="DejaVu Sans" \
+                -V monofont="DejaVu Sans Mono" \
+                -V colorlinks=true \
+                --highlight-style=tango )
+          done
+
+      - name: Commit PDFs back
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -- '*.pdf'
+          if git diff --cached --quiet; then
+            echo "No PDF changes to commit."
+          else
+            git commit -m "Auto-generate writeup PDFs [skip ci]"
+            git push
+          fi
