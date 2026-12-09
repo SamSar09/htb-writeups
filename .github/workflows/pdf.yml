@@ -23,8 +23,6 @@ jobs:
       - name: Safety check - no unredacted flags
         run: |
           echo "Scanning writeups for unredacted HTB flags..."
-          # Looks inside machine writeups for HTB{...} or a bare 32-char hex
-          # (the raw HTB flag format). Fails the build if any is found.
           if grep -rEniI --include=README.md \
               -e 'HTB\{[^}]+\}' \
               -e '\b[0-9a-f]{32}\b' \
@@ -50,7 +48,6 @@ jobs:
             dir="$(dirname "$md")"
             name="$(basename "$dir")"
             echo "Building $dir/$name.pdf"
-            # Run from the machine dir so img/ relative paths resolve.
             ( cd "$dir" && pandoc README.md -o "$name.pdf" \
                 --pdf-engine=xelatex \
                 -V geometry:margin=2cm \

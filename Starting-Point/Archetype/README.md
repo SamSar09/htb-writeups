@@ -161,15 +161,6 @@ type C:\Users\Administrator\Desktop\root.txt
 | SQL service account is sysadmin | High | Run the SQL service with least privilege; disable `xp_cmdshell`. |
 | Admin password in PowerShell history | Critical | Avoid passing credentials on the command line; clear PSReadline history; use secure credential prompts. |
 
----
-
-## 7. Lessons learned
-
-- On Windows boxes, SMB + MSSQL is a classic first look; `account_used:
-  guest` in nmap flags anonymous SMB.
-- `xp_cmdshell` turns a sysadmin MSSQL login into OS command execution.
-- Credential reuse and `ConsoleHost_history.txt` are extremely common
-  Windows privesc paths — always read the PowerShell history.
 
 ## References
 

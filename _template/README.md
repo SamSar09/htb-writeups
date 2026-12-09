@@ -116,12 +116,6 @@ Explanation of why it works and the steps:
 | | High | |
 | | Critical | |
 
----
-
-## 7. Lessons learned
-
-- What was new to you.
-- Where you got stuck and how you solved it.
 
 ## References
 

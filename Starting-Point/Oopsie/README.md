@@ -192,12 +192,6 @@ When prompted for the *Bug ID*, the binary runs our fake `cat` with root privile
 | Plaintext credentials in `db.php` | High | Use environment variables or a secrets manager; restrict file permissions. |
 | SUID `bugtracker` with relative `cat` | Critical | Call binaries with absolute paths; review whether the SUID bit is needed. |
 
----
-
-## 6. Lessons learned
-
-- Access control based on client-side cookies is trivial to bypass; authorization must live on the server.
-- PATH hijacking is a classic vector when a privileged binary calls commands without an absolute path (see [GTFOBins](https://gtfobins.github.io/)).
 
 ## References
 
