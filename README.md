@@ -12,6 +12,7 @@ Personal writeups of [Hack The Box](https://www.hackthebox.com) machines, writte
 |---|---------|----|------------|----------------|---------|
 | 1 | Oopsie | Linux | Very Easy (Starting Point) | IDOR, cookie tampering, file upload → RCE, PATH hijacking on SUID binary | [View](Starting-Point/Oopsie/README.md) |
 | 2 | Archetype | Windows | Very Easy (Starting Point) | Anonymous SMB, MSSQL xp_cmdshell RCE, PowerShell-history credential leak, WinRM | [View](Starting-Point/Archetype/README.md) |
+| 3 | Meow | Linux | Very Easy (Starting Point) | Telnet with no authentication (root login, no password) | [View](Starting-Point/Meow/README.md) |
 
 ## Structure
 
