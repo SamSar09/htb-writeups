@@ -21,3 +21,6 @@ Reporte_Maquina_Oopsie.pdf
 
 # Per-machine scratch: logs, scans, loot (kept local, never published)
 _work/
+
+# Local writeup template (not published)
+_template/
