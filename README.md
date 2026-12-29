@@ -23,6 +23,8 @@ htb-writeups/
 │   ├── README.md
 │   └── img/
 ├── Starting-Point/
+│   ├── Archetype/
+│   ├── Meow/
 │   └── Oopsie/
 │       ├── README.md       ← the writeup
 │       └── img/            ← screenshots
